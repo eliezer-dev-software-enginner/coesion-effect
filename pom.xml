@@ -15,7 +15,7 @@
     <maven.compiler.target>25</maven.compiler.target>
     <!-- <javafx.version>21.0.3</javafx.version> -->
 <!--    <javafx.version>17.0.2</javafx.version>-->
-      <javafx.version>25.0.1</javafx.version>
+      <javafx.version>25.0.5</javafx.version>
     <main.class>my_app.App</main.class>
   </properties>
 
@@ -84,6 +84,16 @@
       <version>12.4.0</version>
     </dependency>
     <!--  Ant Design Icons  -->
+    <dependency>
+      <groupId>org.kordamp.ikonli</groupId>
+      <artifactId>ikonli-fontawesome5-pack</artifactId>
+      <version>12.4.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.kordamp.ikonli</groupId>
+      <artifactId>ikonli-materialdesign2-pack</artifactId>
+      <version>12.4.0</version>
+    </dependency>
     <dependency>
       <groupId>org.kordamp.ikonli</groupId>
       <artifactId>ikonli-antdesignicons-pack</artifactId>
