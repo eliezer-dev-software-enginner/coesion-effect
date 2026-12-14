@@ -2,17 +2,22 @@ package my_app.screens;
 
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 
 public class HomeScreen2 extends VBox {
 
-    FontIcon menuIconUser = new FontIcon("fas-user");
-    Menu menuClient = new Menu("Cliente", menuIconUser);
+    FontIcon menuIconUser = new FontIcon("fas-user-injured");
+    Menu menuClient = new Menu("Paciente", menuIconUser);
 
     FontIcon menuAddIconUsers = new FontIcon("fas-keyboard");
-    Menu menuCreateClient = new Menu("Cadastrar", menuAddIconUsers);
+    MenuItem menuCreateClient = new MenuItem("Cadastrar", menuAddIconUsers);
 
     FontIcon menuFindClientIkon = new FontIcon("fas-search");
     Menu menuFindClient = new Menu("Buscar", menuFindClientIkon);
@@ -60,12 +65,19 @@ public class HomeScreen2 extends VBox {
     FontIcon menuLandMark = new FontIcon("fas-landmark");
     Menu tax = new Menu("Imposto de renda", menuLandMark);
 
-    MenuBar menuBar = new MenuBar(menuClient, menuPisicologisty, menuAppoiment, menuCashRegister);
+    FontIcon menuExitIkon = new FontIcon("mdi2c-close-box-outline");
+    Menu menuExit = new Menu("Fechar", menuExitIkon);
+
+    MenuBar menuBar = new MenuBar(menuClient, menuPisicologisty, menuAppoiment, menuCashRegister, menuExit);
+
+    private final VBox contentArea = new VBox();
 
     {
 
         menuBarAndAllMenus();
+        getChildren().add(contentArea);
         setStyles();
+        contentArea.setSpacing(20);
     }
 
     private void setStyles() {
@@ -87,6 +99,10 @@ public class HomeScreen2 extends VBox {
                 menuShowClients,
                 menuDeletClient
 
+        );
+
+        menuCreateClient.setAccelerator(
+                new KeyCodeCombination(KeyCode.C, KeyCombination.CONTROL_DOWN)
         );
 
         menuSetClient.getItems().addAll(
@@ -114,6 +130,12 @@ public class HomeScreen2 extends VBox {
                 accountsReceivable,
                 tax
         );
+
+        menuCreateClient.setOnAction(ev -> openCreateClientScreen());
     }
 
+    public void openCreateClientScreen() {
+        ScreenCreateClient createClientScreen = new ScreenCreateClient();
+        contentArea.getChildren().setAll(createClientScreen);
+    }
 }
