@@ -12,6 +12,8 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 public class ScreenCreateClient extends HBox {
 
+    //Test
+
         Text addClient = new Text("CADASTRO DE PACIENTES");
 
         Text textNameDescription = new Text("NOME COMPLETO");
