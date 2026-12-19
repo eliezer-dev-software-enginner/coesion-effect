@@ -1,5 +1,6 @@
 package my_app.javainsider.client;
 
+import javafx.scene.control.Alert;
 import my_app.javainsider.client.ClientUtils;
 import my_app.javainsider.client.clientdefault.ClientDefault;
 
@@ -20,6 +21,23 @@ public class ClientImpl extends ClientDefault {
 
     protected ClientImpl(){}
 
+    private void showAlert(Alert.AlertType type, String title, String message) {
+
+        Runnable show = () -> {
+            Alert alert = new Alert(type);
+            alert.setTitle(title);
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+        };
+
+        if (javafx.application.Platform.isFxApplicationThread()) {
+            show.run();
+        } else {
+            javafx.application.Platform.runLater(show);
+        }
+    }
+
     @Override
     protected void createClient(String clientFirstName, String clientMidleName, String clientLastName, String clientID, String clientCpf, String streetAdress, String cepStreet, long numberHouse, String neigbborhood, String city, String state, String clientCellPhone) {
 
@@ -30,31 +48,59 @@ public class ClientImpl extends ClientDefault {
 
                         ClientImpl client = new ClientImpl(staticClientId++, clientFirstName, clientMidleName, clientLastName, clientID, clientCpf, streetAdress, cepStreet, numberHouse, neigbborhood, city, state, clientCellPhone, LocalDate.now());
                         clientsList.add(client);
-                        IO.println("-----------------------------------------------------------------------------------------------------------------------------");
-                        IO.println(String.format(localeBr, "Cliente: %s %s %s -> Cadastrado com sucesso!", clientFirstName, clientMidleName, clientLastName));
-                        IO.println("-----------------------------------------------------------------------------------------------------------------------------");
+//                        IO.println("-----------------------------------------------------------------------------------------------------------------------------");
+//                        IO.println(String.format(localeBr, "Cliente: %s %s %s -> Cadastrado com sucesso!", clientFirstName, clientMidleName, clientLastName));
+//                        IO.println("-----------------------------------------------------------------------------------------------------------------------------");
+                        showAlert(
+                                Alert.AlertType.CONFIRMATION,
+                                "Cadastro de Cliente",
+                                String.format(localeBr, "Cliente: %s %s %s -> Cadastrado com sucesso!", clientFirstName, clientMidleName, clientLastName)
+                        );
 
                     } else {
-                        IO.println("----------------------------------------------------------------------------------------------------");
-                        IO.println("Verifique se o número de identidade está corretos e cadastre novamente.");
-                        IO.println("----------------------------------------------------------------------------------------------------");
+//                        IO.println("----------------------------------------------------------------------------------------------------");
+//                        IO.println("Verifique se o número de identidade está corretos e cadastre novamente.");
+//                        IO.println("----------------------------------------------------------------------------------------------------");
+                        showAlert(
+                                Alert.AlertType.WARNING,
+                                "Cadastro de cliente",
+                                "Verifique se o número de identidade está corretos e cadastre novamente."
+
+                        );
                     }
                 } else {
-                    IO.println("----------------------------------------------------------------------------------------------------");
-                    IO.println("Verifique se o número de identidade está corretos e cadastre novamente.");
-                    IO.println("----------------------------------------------------------------------------------------------------");
+//                    IO.println("----------------------------------------------------------------------------------------------------");
+//                    IO.println("Verifique se o número de identidade está corretos e cadastre novamente.");
+//                    IO.println("----------------------------------------------------------------------------------------------------");
+                    showAlert(
+                            Alert.AlertType.WARNING,
+                            "Cadastro de cliente",
+                            "Verifique se o número do CPF está corretos e cadastre novamente."
+
+                    );
                 }
 
             } else {
-                IO.println("----------------------------------------------------------------------------------------------------");
-                IO.println("Verifique o nome completo correto e cadastre novamente.");
-                IO.println("----------------------------------------------------------------------------------------------------");
+//                IO.println("----------------------------------------------------------------------------------------------------");
+//                IO.println("Verifique o nome completo correto e cadastre novamente.");
+//                IO.println("----------------------------------------------------------------------------------------------------");
+
+                showAlert(
+                        Alert.AlertType.WARNING,
+                        "Cadastro de cliente",
+                        "Verifique o nome completo correto e cadastre novamente."
+                );
             }
 
         } else {
-            IO.println("---------------------------------------------------------------------------------------------------------------------------------------------------------");
-            IO.println(String.format(localeBr, "Formato de dados incorretos, impossível cadastrar o cliente -> %s %s %s", clientFirstName, clientMidleName, clientLastName));
-            IO.println("---------------------------------------------------------------------------------------------------------------------------------------------------------");
+//            IO.println("---------------------------------------------------------------------------------------------------------------------------------------------------------");
+//            IO.println(String.format(localeBr, "Formato de dados incorretos, impossível cadastrar o cliente -> %s %s %s", clientFirstName, clientMidleName, clientLastName));
+//            IO.println("---------------------------------------------------------------------------------------------------------------------------------------------------------");
+            showAlert(
+                    Alert.AlertType.WARNING,
+                    "Cadastro de cliente",
+                    String.format(localeBr, "Formato de dados incorretos, impossível cadastrar o cliente -> %s %s %s", clientFirstName, clientMidleName, clientLastName)
+            );
         }
     }
 
@@ -66,10 +112,23 @@ public class ClientImpl extends ClientDefault {
             IO.println("----------------------------------------------------------------------------------------------------");
             IO.println(String.format(localeBr, "Cliente %s %s %s -> Já cadastrado anteriormente. Impossível cadastrar.", clientFirstName, clientMidleName, clientLastName));
             IO.println("----------------------------------------------------------------------------------------------------");
+
+            showAlert(
+                    Alert.AlertType.WARNING,
+                    "Cadastro de cliente",
+                    String.format(localeBr, "Cliente %s %s %s -> Já cadastrado anteriormente. Impossível cadastrar.", clientFirstName, clientMidleName, clientLastName)
+            );
+
         } else {
             IO.println("----------------------------------------------------------------------------------------------------");
             IO.println(String.format(localeBr, "Cliente: %s %s %s -> Cadastrado com sucesso!", clientFirstName, clientMidleName, clientLastName));
             IO.println("----------------------------------------------------------------------------------------------------");
+
+            showAlert(
+                    Alert.AlertType.CONFIRMATION,
+                    "Cadastro de cliente",
+                    String.format(localeBr, "Cliente: %s %s %s -> Cadastrado: Sucesso!", clientFirstName, clientMidleName, clientLastName)
+            );
         }
 
         return isSameClient;
@@ -94,7 +153,7 @@ public class ClientImpl extends ClientDefault {
     private boolean checkingSameCpf(String clientCpf) {
         boolean isSameClientCpf = clientsList
                 .stream()
-                .anyMatch(c -> c.getClientID().equals(clientCpf));
+                .anyMatch(c -> c.getClientCpf().equals(clientCpf));
         if (isSameClientCpf) {
             IO.println("----------------------------------------------------------------------------------------------------");
             IO.println(String.format(localeBr, "CPF Nº %s -> Já cadastrado anteriormente. Impossível cadastrar.", clientCpf));
@@ -504,7 +563,5 @@ public class ClientImpl extends ClientDefault {
         } else {
             IO.println("Clientes não cadastrados, nada para mostrar.");
         }
-
-
     }
 }

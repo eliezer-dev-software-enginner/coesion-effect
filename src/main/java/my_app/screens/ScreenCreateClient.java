@@ -6,8 +6,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
+import my_app.javainsider.client.ClientOrderControler;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 public class ScreenCreateClient extends HBox {
@@ -30,21 +34,21 @@ public class ScreenCreateClient extends HBox {
         Text textDocsDescription = new Text("DOCUMENTOS");
 
         Text id = new Text("Identidade N°:");
-        TextArea areaOfId = new TextArea("Digite o n° da identidade...");
+        TextArea areaOfId = new TextArea("00.000.000-0");
 
         Text cpf = new Text("CPF Nº:");
-        TextArea areaOfCpf = new TextArea("Digite o n° do CPF...");
+        TextArea areaOfCpf = new TextArea("000.000.000-00");
 
-        Text textLocaleDescription = new Text("LOCALIZAÇÃO");
+        Text textLocaleDescription = new Text("ENDEREÇO");
 
-        Text adress = new Text("Endereço");
+        Text adress = new Text("Rua:");
         TextArea areaOfAdress = new TextArea("Digite o nome da rua...");
 
         Text cep = new Text("CEP:");
-        TextArea areaOfCep = new TextArea("Digite o CEP...");
+        TextArea areaOfCep = new TextArea("00.0000-000");
 
         Text numberOfHouse = new Text("Número da casa:");
-        TextArea areaOfNumberHouse = new TextArea("Digite o número da casa...");
+        TextArea areaOfNumberHouse = new TextArea("0000");
 
         Text neighborhood = new Text("Bairro:");
         TextArea areaOfNeighborhood = new TextArea("Digite o bairro...");
@@ -56,24 +60,26 @@ public class ScreenCreateClient extends HBox {
         TextArea areaOfState = new TextArea("Digite o estado");
 
         Text cell = new Text("N° do celular:");
-        TextArea areaOfCell = new TextArea("Digite o n° do cleluar...");
+        TextArea areaOfCell = new TextArea("(00)90000-0000");
 
         Button addPacientButton = new Button("Cadastrar");
+        Button clearAllButton = new Button("Limpar");
 
     FontIcon menuIconUser = new FontIcon("fas-user-injured");
-    Text descriptionAddClients = new Text("Preencha os dados do paciente,\nem seguida aperte o botão\ncadastrar.");
+    Text descriptionAddClients = new Text("Preencha os dados do paciente,\nem seguida aperte o botão\nCadastrar.\n\nPara limpar os campos\n aperte o botão Limpar.");
 
         VBox addClients = new VBox(menuIconUser ,addClient, descriptionAddClients);
         VBox fullName = new VBox(textNameDescription, textName, areaOfName, textMidleName, areaOfMidleName, textLastName, areaOfLastName);
         VBox docs = new VBox(textDocsDescription, id, areaOfId, cpf, areaOfCpf);
         VBox adressBox = new VBox(textLocaleDescription, adress, areaOfAdress, cep, areaOfCep, numberOfHouse, areaOfNumberHouse, neighborhood, areaOfNeighborhood, city, areaOfCity, state, areaOfState, cell, areaOfCell);
+        VBox buttonsPacients = new VBox(addPacientButton, clearAllButton);
 
     {
-        getChildren().addAll(addClients ,fullName, docs, adressBox, addPacientButton);
+        getChildren().addAll(addClients ,fullName, docs, adressBox, buttonsPacients);
         setup();
 
         setSpacing(20);
-        setAlignment(Pos.CENTER);
+        setAlignment(Pos.TOP_LEFT);
         setPadding(new Insets(16));
         setStyle("""
         -fx-border-color: black;
@@ -87,7 +93,7 @@ public class ScreenCreateClient extends HBox {
 
     private void setup() {
         addClient.setTextAlignment(TextAlignment.LEFT);
-        areaOfName.setMaxSize(300, 20);
+        areaOfName.setMaxSize(300, 0);
         areaOfMidleName.setMaxSize(300, 20);
         areaOfLastName.setMaxSize(300, 20);
         areaOfId.setMaxSize(300, 20);
@@ -104,13 +110,36 @@ public class ScreenCreateClient extends HBox {
 
         fullName.setAlignment(Pos.TOP_LEFT);
         fullName.setSpacing(20);
+        fullName.setMaxSize(300, 200);
         docs.setAlignment(Pos.TOP_LEFT);
         docs.setSpacing(20);
-        adressBox.setSpacing(20);
+        docs.setMaxSize(300, 200);
+        adressBox.setSpacing(18);
         addClients.setSpacing(5);
-       addClients.setPrefSize(20, 20);
+        addClients.setMaxSize(20, 20);
+        addClients.setAlignment(Pos.TOP_LEFT);
 
        menuIconUser.setIconSize(25);
+
+       buttonsPacients.setSpacing(20);
+
+       clearAllButton.setOnAction(ev -> buttonClearAll());
+        ClientOrderControler clientOrderControler = new ClientOrderControler();
+       addPacientButton.setOnAction(ev -> clientOrderControler.orderControllerCreateClient(
+               areaOfName.getText(),
+               areaOfMidleName.getText(),
+               areaOfLastName.getText(),
+               areaOfId.getText(),
+               areaOfCpf.getText(),
+               areaOfAdress.getText(),
+               areaOfCep.getText(),
+               Long.parseLong(areaOfNumberHouse.getText()),
+               areaOfNeighborhood.getText(),
+               areaOfCity.getText(),
+               areaOfState.getText(),
+               areaOfCell.getText()
+
+               ));
     }
 
     private void style() {
@@ -149,6 +178,65 @@ public class ScreenCreateClient extends HBox {
         addPacientButton.setStyle("""
                 -fx-background-color: green; -fx-text-fill: white;
                 """);
+        addPacientButton.setFont(Font.font("System", FontWeight.BOLD, 15));
+
+        clearAllButton.setStyle("""
+                -fx-background-color: red; -fx-text-fill: white;
+                """);
+        clearAllButton.setFont(Font.font("System", FontWeight.BOLD, 15));
+        textNameDescription.setFill(Color.WHITE);
+        textNameDescription.setFont(Font.font("System", FontWeight.BOLD, 20));
+        textName.setFill(Color.WHITE);
+        textName.setFont(Font.font("System", FontWeight.BOLD, 15));
+        textMidleName.setFill(Color.WHITE);
+        textMidleName.setFont(Font.font("System", FontWeight.BOLD, 15));
+        textLastName.setFill(Color.WHITE);
+        textLastName.setFont(Font.font("System", FontWeight.BOLD, 15));
+
+        textDocsDescription.setFill(Color.WHITE);
+        textDocsDescription.setFont(Font.font("System", FontWeight.BOLD, 20));
+        id.setFill(Color.WHITE);
+        id.setFont(Font.font("System", FontWeight.BOLD, 15));
+        cpf.setFill(Color.WHITE);
+        cpf.setFont(Font.font("System", FontWeight.BOLD, 15));
+
+        textLocaleDescription.setFill(Color.WHITE);
+        textLocaleDescription.setFont(Font.font("System", FontWeight.BOLD, 20));
+        adress.setFill(Color.WHITE);
+        adress.setFont(Font.font("System", FontWeight.BOLD, 15));
+        cep.setFill(Color.WHITE);
+        cep.setFont(Font.font("System", FontWeight.BOLD, 15));
+        numberOfHouse.setFill(Color.WHITE);
+        numberOfHouse.setFont(Font.font("System", FontWeight.BOLD, 15));
+        neighborhood.setFill(Color.WHITE);
+        neighborhood.setFont(Font.font("System", FontWeight.BOLD, 15));
+        city.setFill(Color.WHITE);
+        city.setFont(Font.font("System", FontWeight.BOLD, 15));
+        state.setFill(Color.WHITE);
+        state.setFont(Font.font("System", FontWeight.BOLD, 15));
+        cell.setFill(Color.WHITE);
+        cell.setFont(Font.font("System", FontWeight.BOLD, 15));
+
+        textName.setTextAlignment(TextAlignment.CENTER);
+
+//        areaOfName.setStyle("-fx-text-alignment: center;");
+//        areaOfName.applyCss();
+
+    }
+
+    private void buttonClearAll() {
+        areaOfName.clear();
+        areaOfMidleName.clear();
+        areaOfLastName.clear();
+        areaOfId.clear();
+        areaOfCpf.clear();
+        areaOfAdress.clear();
+        areaOfCep.clear();
+        areaOfNumberHouse.clear();
+        areaOfNeighborhood.clear();
+        areaOfCity.clear();
+        areaOfState.clear();
+        areaOfCell.clear();
     }
 
 }
