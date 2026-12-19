@@ -11,7 +11,7 @@ import java.util.Locale;
 
 public class ClientImpl extends ClientDefault {
 
-    private Locale localeBr = Locale.forLanguageTag("pt-BR");
+    private Locale localeBr = Locale.forLanguageTag("pt-BR"); //
 
     static List<ClientImpl> clientsList = new ArrayList<>();
 
