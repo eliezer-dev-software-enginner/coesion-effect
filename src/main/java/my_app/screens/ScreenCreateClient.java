@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -23,44 +24,44 @@ public class ScreenCreateClient extends HBox {
         Text textNameDescription = new Text("NOME COMPLETO");
 
         Text textName = new Text("Nome:");
-        TextArea areaOfName = new TextArea("Digite o nome...");
+        TextField areaOfName = new TextField("Digite o nome...");
 
         Text textMidleName = new Text("Nome do meio:");
-        TextArea areaOfMidleName = new TextArea("Digite o nome do meio...");
+        TextField areaOfMidleName = new TextField("Digite o nome do meio...");
 
         Text textLastName = new Text("Último nome:");
-        TextArea areaOfLastName = new TextArea("Digite o último nome...");
+        TextField areaOfLastName = new TextField("Digite o último nome...");
 
         Text textDocsDescription = new Text("DOCUMENTOS");
 
         Text id = new Text("Identidade N°:");
-        TextArea areaOfId = new TextArea("00.000.000-0");
+        TextField areaOfId = new TextField("00.000.000-0");
 
         Text cpf = new Text("CPF Nº:");
-        TextArea areaOfCpf = new TextArea("000.000.000-00");
+        TextField areaOfCpf = new TextField("000.000.000-00");
 
         Text textLocaleDescription = new Text("ENDEREÇO");
 
         Text adress = new Text("Rua:");
-        TextArea areaOfAdress = new TextArea("Digite o nome da rua...");
+        TextField areaOfAdress = new TextField("Digite o nome da rua...");
 
         Text cep = new Text("CEP:");
-        TextArea areaOfCep = new TextArea("00.0000-000");
+        TextField areaOfCep = new TextField("00.0000-000");
 
         Text numberOfHouse = new Text("Número da casa:");
-        TextArea areaOfNumberHouse = new TextArea("0000");
+        TextField areaOfNumberHouse = new TextField("0000");
 
         Text neighborhood = new Text("Bairro:");
-        TextArea areaOfNeighborhood = new TextArea("Digite o bairro...");
+        TextField areaOfNeighborhood = new TextField("Digite o bairro...");
 
         Text city = new Text("Cidade:");
-        TextArea areaOfCity = new TextArea("Digite a cidade...");
+        TextField areaOfCity = new TextField("Digite a cidade...");
 
         Text state = new Text("Estado:");
-        TextArea areaOfState = new TextArea("Digite o estado");
+        TextField areaOfState = new TextField("Digite o estado");
 
         Text cell = new Text("N° do celular:");
-        TextArea areaOfCell = new TextArea("(00)90000-0000");
+        TextField areaOfCell = new TextField("(00)90000-0000");
 
         Button addPacientButton = new Button("Cadastrar");
         Button clearAllButton = new Button("Limpar");
