@@ -1,5 +1,8 @@
 package my_app.javainsider.client;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
 public class ClientOrderControler {
 
     private ClientImpl client = new ClientImpl();
@@ -72,7 +75,22 @@ public class ClientOrderControler {
     }
 
     public void orderControlerPrintClient() {
+
         client.printClients();
     }
 
+    public String orderControlerPrintClientAsText() {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try {
+            System.setOut(new PrintStream(buffer));
+            orderControlerPrintClient();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String text = buffer.toString().trim();
+        return text.isEmpty() ? "Nenhum cliente cadastrado." : text;
+    }
 }

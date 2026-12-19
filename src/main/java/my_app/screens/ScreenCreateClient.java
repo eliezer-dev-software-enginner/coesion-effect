@@ -3,7 +3,6 @@ package my_app.screens;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -18,6 +17,8 @@ import org.kordamp.ikonli.javafx.FontIcon;
 public class ScreenCreateClient extends HBox {
 
     //Test
+
+    private final ClientOrderControler clientOrderControler;
 
         Text addClient = new Text("CADASTRO DE PACIENTES");
 
@@ -75,10 +76,15 @@ public class ScreenCreateClient extends HBox {
         VBox adressBox = new VBox(textLocaleDescription, adress, areaOfAdress, cep, areaOfCep, numberOfHouse, areaOfNumberHouse, neighborhood, areaOfNeighborhood, city, areaOfCity, state, areaOfState, cell, areaOfCell);
         VBox buttonsPacients = new VBox(addPacientButton, clearAllButton);
 
-    {
+        public ScreenCreateClient() {
+            this(new ClientOrderControler());
+        }
+
+   public ScreenCreateClient(ClientOrderControler clientOrderControler) {
+       this.clientOrderControler = clientOrderControler;
         getChildren().addAll(addClients ,fullName, docs, adressBox, buttonsPacients);
         setup();
-
+        configureActions();
         setSpacing(20);
         setAlignment(Pos.TOP_LEFT);
         setPadding(new Insets(16));
@@ -90,6 +96,38 @@ public class ScreenCreateClient extends HBox {
         -fx-background-color: yellow;
         """);
         style();
+    }
+
+    private void configureActions() {
+        clearAllButton.setOnAction(ev -> buttonClearAll());
+
+        addPacientButton.setOnAction(ev -> {
+            long numberOfHouse = 0L;
+            String textNumber = areaOfNumberHouse.getText().trim();
+            if (!textNumber.isEmpty()) {
+                try {
+                    numberOfHouse = Long.parseLong(textNumber);
+                } catch (NumberFormatException ex) {
+                    System.out.println("Número da casa inválido: " + textNumber);
+                    return;
+                }
+            }
+
+            this.clientOrderControler.orderControllerCreateClient(
+                    areaOfName.getText(),
+                    areaOfMidleName.getText(),
+                    areaOfLastName.getText(),
+                    areaOfId.getText(),
+                    areaOfCpf.getText(),
+                    areaOfAdress.getText(),
+                    areaOfCep.getText(),
+                    numberOfHouse,
+                    areaOfNeighborhood.getText(),
+                    areaOfCity.getText(),
+                    areaOfState.getText(),
+                    areaOfCell.getText()
+            );
+        });
     }
 
     private void setup() {
@@ -123,24 +161,6 @@ public class ScreenCreateClient extends HBox {
        menuIconUser.setIconSize(25);
 
        buttonsPacients.setSpacing(20);
-
-       clearAllButton.setOnAction(ev -> buttonClearAll());
-        ClientOrderControler clientOrderControler = new ClientOrderControler();
-       addPacientButton.setOnAction(ev -> clientOrderControler.orderControllerCreateClient(
-               areaOfName.getText(),
-               areaOfMidleName.getText(),
-               areaOfLastName.getText(),
-               areaOfId.getText(),
-               areaOfCpf.getText(),
-               areaOfAdress.getText(),
-               areaOfCep.getText(),
-               Long.parseLong(areaOfNumberHouse.getText()),
-               areaOfNeighborhood.getText(),
-               areaOfCity.getText(),
-               areaOfState.getText(),
-               areaOfCell.getText()
-
-               ));
     }
 
     private void style() {

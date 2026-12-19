@@ -186,10 +186,36 @@ public abstract class ClientDefault {
     protected abstract void deleteClient(String clientCpf);
     protected abstract void printClients();
 
+    private static String safe(String value) {
+        return value == null ? "" : value.trim();
+    }
+
     @Override
     public String toString() {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL);
-        String createdAtToString = createdAt.format(dateTimeFormatter).toString();
-        return String.format(localeBr, "Id: %d | Nome: %s %s %-25s | ID.: %s | CPF: %s | Endereço: %-25s | CEP: %s | Casa Nº: %d | Bairro: %-25s | Cidade: %-15s | Estado: %s | Tell. Contato: %s | Data Cadastro: %s ", clientId, clientFirstName, clientMidleName, clientLastName, clientID, clientCpf, streetAdress, cepStreet, numberHouse, neighborhood, city, state, clientCellPhone, createdAtToString);
+//        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL);
+//        String createdAtToString = createdAt.format(dateTimeFormatter).toString();
+//        return String.format(localeBr, "Id: %d | Nome: %s %s %-55s | ID.: %s | CPF: %s | Endereço: %-75s | CEP: %s | Casa Nº: %d | Bairro: %-35s | Cidade: %-35s | Estado: %s | Tell. Contato: %s | Data Cadastro: %s ", clientId, clientFirstName, clientMidleName, clientLastName, clientID, clientCpf, streetAdress, cepStreet, numberHouse, neighborhood, city, state, clientCellPhone, createdAtToString);
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)
+                .withLocale(localeBr);
+        String createdAtToString = createdAt.format(dateTimeFormatter);
+
+        return String.format(
+                localeBr,
+                "Id: %-6d | Nome: %-20s | Nome do meio: %-20s | Último nome: %-24s | ID.: %-16s | CPF: %-16s | Endereço: %-35s | CEP: %-12s | Casa Nº: %-8d | Bairro: %-24s | Cidade: %-24s | Estado: %-4s | Tell. Contato: %-18s | Data Cadastro: %s",
+                clientId,
+                safe(clientFirstName),
+                safe(clientMidleName),
+                safe(clientLastName),
+                safe(clientID),
+                safe(clientCpf),
+                safe(streetAdress),
+                safe(cepStreet),
+                numberHouse,
+                safe(neighborhood),
+                safe(city),
+                safe(state),
+                safe(clientCellPhone),
+                createdAtToString
+        );
     }
 }

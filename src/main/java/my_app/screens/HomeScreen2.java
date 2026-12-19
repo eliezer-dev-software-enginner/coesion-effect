@@ -1,5 +1,6 @@
 package my_app.screens;
 
+import javafx.geometry.Pos;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
@@ -7,11 +8,15 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import my_app.javainsider.client.ClientOrderControler;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 
 public class HomeScreen2 extends VBox {
+
+    private final ClientOrderControler clientOrderControler = new ClientOrderControler();
 
     FontIcon menuIconUser = new FontIcon("fas-user-injured");
     Menu menuClient = new Menu("Paciente", menuIconUser);
@@ -42,7 +47,7 @@ public class HomeScreen2 extends VBox {
     Menu menuSetClientState = new Menu("Estado");
 
     FontIcon menuShowClientsIkon = new FontIcon("mdi2v-view-list");
-    Menu menuShowClients = new Menu("Listar", menuShowClientsIkon);
+    MenuItem menuShowClients = new MenuItem("Listar", menuShowClientsIkon);
 
 
     FontIcon menuDeleteClientIkon = new FontIcon("fas-trash-alt");
@@ -72,12 +77,18 @@ public class HomeScreen2 extends VBox {
 
     private final VBox contentArea = new VBox();
 
+    private final VBox clientListScreen = new VBox();
+
     {
 
         menuBarAndAllMenus();
-        getChildren().add(contentArea);
+        VBox.setVgrow(contentArea, Priority.ALWAYS);
+        VBox.setVgrow(clientListScreen, Priority.ALWAYS);
+        getChildren().addAll(contentArea, clientListScreen);
         setStyles();
         contentArea.setSpacing(20);
+        clientListScreen.setSpacing(20);
+        hideArea(clientListScreen);
     }
 
     private void setStyles() {
@@ -103,6 +114,10 @@ public class HomeScreen2 extends VBox {
 
         menuCreateClient.setAccelerator(
                 new KeyCodeCombination(KeyCode.C, KeyCombination.CONTROL_DOWN)
+        );
+
+        menuShowClients.setAccelerator(
+                new KeyCodeCombination(KeyCode.L, KeyCombination.CONTROL_DOWN)
         );
 
         menuSetClient.getItems().addAll(
@@ -132,10 +147,32 @@ public class HomeScreen2 extends VBox {
         );
 
         menuCreateClient.setOnAction(ev -> openCreateClientScreen());
+        menuShowClients.setOnAction(ev -> openClientList());
+
+    }
+
+    private void showArea(VBox area) {
+        area.setVisible(true);
+        area.setManaged(true);
+    }
+
+    private void hideArea(VBox area) {
+        area.setVisible(false);
+        area.setManaged(false);
     }
 
     public void openCreateClientScreen() {
-        ScreenCreateClient createClientScreen = new ScreenCreateClient();
+        ScreenCreateClient createClientScreen = new ScreenCreateClient(clientOrderControler);
         contentArea.getChildren().setAll(createClientScreen);
+        hideArea(clientListScreen);
+        showArea(contentArea);
+    }
+
+    public void openClientList() {
+        ScreenClientList screenClientList = new ScreenClientList(clientOrderControler);
+        clientListScreen.getChildren().setAll(screenClientList);
+        hideArea(contentArea);
+        showArea(clientListScreen);
+
     }
 }
