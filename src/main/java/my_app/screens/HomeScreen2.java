@@ -1,6 +1,7 @@
 package my_app.screens;
 
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
@@ -112,13 +113,13 @@ public class HomeScreen2 extends VBox {
 
         );
 
-        menuCreateClient.setAccelerator(
-                new KeyCodeCombination(KeyCode.C, KeyCombination.CONTROL_DOWN)
-        );
-
-        menuShowClients.setAccelerator(
-                new KeyCodeCombination(KeyCode.L, KeyCombination.CONTROL_DOWN)
-        );
+//        menuCreateClient.setAccelerator(
+//                new KeyCodeCombination(KeyCode.C, KeyCombination.CONTROL_DOWN)
+//        );
+//
+//        menuShowClients.setAccelerator(
+//                new KeyCodeCombination(KeyCode.L, KeyCombination.CONTROL_DOWN)
+//        );
 
         menuSetClient.getItems().addAll(
                 menuSetClientCpf,
@@ -175,4 +176,20 @@ public class HomeScreen2 extends VBox {
         showArea(clientListScreen);
 
     }
+
+    public void installAccelators(Scene scene) {
+        KeyCombination createCombo = new KeyCodeCombination(KeyCode.C, KeyCombination.CONTROL_DOWN);
+        KeyCombination listCombo = new KeyCodeCombination(KeyCode.L, KeyCombination.CONTROL_DOWN);
+
+        scene.getAccelerators().put(createCombo, () -> {
+            openCreateClientScreen();
+            contentArea.requestFocus();
+        });
+
+        scene.getAccelerators().put(listCombo, () -> {
+           openClientList();
+           clientListScreen.requestFocus();
+        });
+    }
+
 }

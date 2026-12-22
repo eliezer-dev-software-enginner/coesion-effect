@@ -45,7 +45,7 @@ public abstract class ClientDefault {
 
     protected ClientDefault(){}
 
-    protected long getClientId() {
+    public long getClientId() {
         return clientId;
     }
 
@@ -53,7 +53,7 @@ public abstract class ClientDefault {
         this.clientId = clientId;
     }
 
-    protected String getClientFirstName() {
+    public String getClientFirstName() {
         return clientFirstName;
     }
 
@@ -61,7 +61,7 @@ public abstract class ClientDefault {
         this.clientFirstName = clientFirstName;
     }
 
-    protected String getClientMidleName() {
+    public String getClientMidleName() {
         return clientMidleName;
     }
 
@@ -69,7 +69,7 @@ public abstract class ClientDefault {
         this.clientMidleName = clientMidleName;
     }
 
-    protected String getClientLastName() {
+    public String getClientLastName() {
         return clientLastName;
     }
 
@@ -77,7 +77,7 @@ public abstract class ClientDefault {
         this.clientLastName = clientLastName;
     }
 
-    protected String getClientID() {
+    public String getClientID() {
         return clientID;
     }
 
@@ -85,7 +85,7 @@ public abstract class ClientDefault {
         this.clientID = clientID;
     }
 
-    protected String getClientCpf() {
+    public String getClientCpf() {
         return clientCpf;
     }
 
@@ -93,7 +93,7 @@ public abstract class ClientDefault {
         this.clientCpf = clientCpf;
     }
 
-    protected String getStreetAdress() {
+    public String getStreetAdress() {
         return streetAdress;
     }
 
@@ -101,7 +101,7 @@ public abstract class ClientDefault {
         this.streetAdress = streetAdress;
     }
 
-    protected String getCepStreet() {
+    public String getCepStreet() {
         return cepStreet;
     }
 
@@ -110,7 +110,7 @@ public abstract class ClientDefault {
         return this.getCepStreet();
     }
 
-    protected long getNumberHouse() {
+    public long getNumberHouse() {
         return numberHouse;
     }
 
@@ -120,7 +120,7 @@ public abstract class ClientDefault {
         return this.getNumberHouse();
     }
 
-    protected String getNeighborhood() {
+    public String getNeighborhood() {
         return neighborhood;
     }
 
@@ -130,7 +130,7 @@ public abstract class ClientDefault {
         return this.getNeighborhood();
     }
 
-   protected String getCity() {
+   public String getCity() {
         return city;
     }
 
@@ -139,7 +139,7 @@ public abstract class ClientDefault {
         return this.getCity();
     }
 
-    protected String getState() {
+    public String getState() {
         return state;
     }
 
@@ -148,7 +148,7 @@ public abstract class ClientDefault {
         return this.getState();
     }
 
-    protected String getClientCellPhone() {
+    public String getClientCellPhone() {
         return clientCellPhone;
     }
 
@@ -159,7 +159,7 @@ public abstract class ClientDefault {
 
 
 
-   protected LocalDate getCreatedAt() {
+   public LocalDate getCreatedAt() {
         return createdAt;
     }
 

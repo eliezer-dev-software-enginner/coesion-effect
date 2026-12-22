@@ -2,6 +2,7 @@ package my_app.javainsider.client;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.util.List;
 
 public class ClientOrderControler {
 
@@ -92,5 +93,9 @@ public class ClientOrderControler {
 
         String text = buffer.toString().trim();
         return text.isEmpty() ? "Nenhum cliente cadastrado." : text;
+    }
+
+    public List<ClientImpl> getClientsForTable() {
+        return  ClientImpl.getClientsList();
     }
 }

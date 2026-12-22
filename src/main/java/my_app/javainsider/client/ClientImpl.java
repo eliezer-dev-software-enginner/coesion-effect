@@ -15,6 +15,10 @@ public class ClientImpl extends ClientDefault {
 
     static List<ClientImpl> clientsList = new ArrayList<>();
 
+    public static List<ClientImpl> getClientsList() {
+        return List.copyOf(clientsList);
+    }
+
     protected ClientImpl(long clientId, String clientFirstName, String clientMidleName, String clientLastName, String clientID, String clientCpf, String streetAdress, String cepStreet, long numberHouse, String neighborhood, String city, String state, String clientCellPhone, LocalDate createdAt) {
         super(clientId, clientFirstName, clientMidleName, clientLastName, clientID, clientCpf, streetAdress, cepStreet, numberHouse, neighborhood, city, state, clientCellPhone, createdAt);
     }

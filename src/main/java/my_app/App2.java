@@ -20,6 +20,8 @@ public class App2 extends Application {
 
         var layout = new Scene(menuBar, 1366, 768);
 
+        menuBar.installAccelators(layout);
+
         primaryStage.setScene(layout);
 
         primaryStage.setFullScreen(true);
